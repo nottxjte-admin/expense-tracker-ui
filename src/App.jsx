@@ -9,7 +9,7 @@ function App() {
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {
+      } catch {
         return [];
       }
     }
@@ -21,7 +21,11 @@ function App() {
   const [date, setDate] = useState('');
 
   useEffect(() => {
-    localStorage.setItem('expenses', JSON.stringify(expenses));
+    try {
+      localStorage.setItem('expenses', JSON.stringify(expenses));
+    } catch (err) {
+      console.warn('Failed to save expenses to localStorage:', err);
+    }
   }, [expenses]);
 
   const handleSubmit = (e) => {
